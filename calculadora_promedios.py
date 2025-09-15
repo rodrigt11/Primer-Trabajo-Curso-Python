@@ -36,13 +36,17 @@ def ingresar_calificaciones():
       else:
         print('Respuesta inválida')
     return lista_asignaturas, lista_calificaciones
-  except TypeError,ValueError:
+  except (TypeError,ValueError):
     print('Nombre y/o calificacion no válidos')
+  
 
 #Se define la funcion que calcula el promedio
 def calcular_promedio(calificaciones):
-  promedio = sum(calificaciones)/len(calificaciones)
-  return promedio
+  try:
+    promedio = sum(calificaciones)/len(calificaciones)
+    return promedio
+  except ZeroDivisionError:
+    print('No hay asignaturas')
   
 #Se define la funcion que asigna aprobado o suspenso
 def determinar_estado(calificaciones,umbral=5.0):
@@ -53,28 +57,26 @@ def determinar_estado(calificaciones,umbral=5.0):
 #Se define la funcion que encuentra la mejor y la peor nota
 def encontrar_extremos(calificaciones):
   indice_mejor_nota = calificaciones.index(max(calificaciones))
-  indice_peor_nota = calificaciones.index(max(calificaciones))
+  indice_peor_nota = calificaciones.index(min(calificaciones))
   return indice_mejor_nota, indice_peor_nota
 
 #Aquí empieza el programa principal
-if __name__ == __main__:
+if __name__ == '__main__':
   asignaturas_usuario,calificaciones_usuario = ingresar_calificaciones()
   promedio_usuario = calcular_promedio(calificaciones_usuario)
   indices_aprobadas_usuario,indices_reprobadas_usuario = determinar_estado(calificaciones_usuario)
   indice_mejor_nota_usuario,indice_peor_nota_usuario = encontrar_extremos(calificaciones_usuario)
   
-  resumen = {
-    "Asignatura": asignaturas_usuario,
-    "Calificación": calificaciones_usuario
-  }
-  asignaturas_aprobadas = resumen["Asignatura"][indices_aprobadas_usuario]
-  asignaturas_reprobadas = resumen["Asignatura][indices_reprobadas_usuario]
-  asignatura_mejor_nota = resumen["Asignatura"][indice_mejor_nota_usuario]
-  asignatura_peor_nota = resumen["Asignatura"][indice_peor_nota_usuario]
+  resumen = [{asig: calif} for asig, calif in zip(asignaturas_usuario, calificaciones_usuario)]
+  asignaturas_aprobadas = [{asignaturas_usuario[i]: calificaciones_usuario[i]} for i in indices_aprobadas_usuario]
+  asignaturas_reprobadas = [{asignaturas_usuario[i]: calificaciones_usuario[i]} for i in indices_reprobadas_usuario]
+  asignatura_mejor_nota = [{asignaturas_usuario[i]: calificaciones_usuario[i]} for i in indice_mejor_nota_usuario]
+  asignatura_peor_nota = [{asignaturas_usuario[i]: calificaciones_usuario[i]} for i in indice_peor_nota_usuario]
   
   print(f"Los resultados del alumno son los siguientes: {resumen}. 
   Con una calificación media de {promedio_usuario}, la lista de asignaturas aprobadas es {asignaturas_aprobadas} y la de reprobadas {asignaturas_reprobadas}. 
   La asignatura con calificación más alta es {asignatura_mejor_nota} y la más baja {asignatura_peor_nota}")
+  print('Tarea finalizada. ¡Hasta otra!')
   
   
 
