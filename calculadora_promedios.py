@@ -5,8 +5,16 @@ def ingresar_calificaciones():
   try:
     nombre = input('¿Qué asignatura?')
     calificacion = float(input('¿Qué calificación?'))
-    if not (0<=calificacion<=10):
-      calificacion = float(input('Ingrese una calificacion entre 0 y 10' ))
+    while True:
+      if not nombre:
+        nombre = input('Ingrese un nombre')
+      else:
+        break
+    while True:
+      if not (0<=calificacion<=10):
+        calificacion = float(input('Ingrese una calificacion entre 0 y 10' ))
+      else:
+        break
     lista_asignaturas = []
     lista_calificaciones = []
     lista_asignaturas.append(nombre)
@@ -16,8 +24,11 @@ def ingresar_calificaciones():
       if pregunta.lower()=='si':
         nombre = input('¿Qué asignatura?')
         calificacion = float(input('¿Qué calificación?'))
-        if not (0<=calificacion<=10):
-          calificacion = float(input('Ingrese una calificacion entre 0 y 10' ))
+        while True:
+          if not (0<=calificacion<=10):
+            calificacion = float(input('Ingrese una calificacion entre 0 y 10' ))
+          else:
+            break
         lista_asignaturas.append(nombre)
         lista_calificaciones.append(calificacion)
       elif pregunta.lower()=='no':
@@ -25,7 +36,7 @@ def ingresar_calificaciones():
       else:
         print('Respuesta inválida')
     return lista_asignaturas, lista_calificaciones
-  except TypeError:
+  except TypeError,ValueError:
     print('Nombre y/o calificacion no válidos')
 
 #Se define la funcion que calcula el promedio
@@ -56,10 +67,10 @@ if __name__ == __main__:
     "Asignatura": asignaturas_usuario,
     "Calificación": calificaciones_usuario
   }
-  asignaturas_aprobadas = resumen.loc[indices_aprobadas_usuario]
-  asignaturas_reprobadas = resumen.loc[indices_reprobadas_usuario]
-  asignatura_mejor_nota =resumen.loc[indice_mejor_nota_usuario]
-  asignatura_peor_nota =resumen.loc[indice_peor_nota_usuario]
+  asignaturas_aprobadas = resumen["Asignatura"][indices_aprobadas_usuario]
+  asignaturas_reprobadas = resumen["Asignatura][indices_reprobadas_usuario]
+  asignatura_mejor_nota = resumen["Asignatura"][indice_mejor_nota_usuario]
+  asignatura_peor_nota = resumen["Asignatura"][indice_peor_nota_usuario]
   
   print(f"Los resultados del alumno son los siguientes: {resumen}. 
   Con una calificación media de {promedio_usuario}, la lista de asignaturas aprobadas es {asignaturas_aprobadas} y la de reprobadas {asignaturas_reprobadas}. 
